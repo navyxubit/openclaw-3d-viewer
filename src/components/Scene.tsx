@@ -57,6 +57,25 @@ function Lighting() {
   )
 }
 
+// Sync with real OpenClaw agent statuses
+function AgentStatusSync() {
+  const fetchAgentStatuses = useAgentStore((s) => s.fetchAgentStatuses)
+
+  useEffect(() => {
+    // Initial fetch
+    fetchAgentStatuses()
+
+    // Poll every 3 seconds
+    const interval = setInterval(() => {
+      fetchAgentStatuses()
+    }, 3000)
+
+    return () => clearInterval(interval)
+  }, [fetchAgentStatuses])
+
+  return null
+}
+
 function DemoSimulation() {
   const simulateInteraction = useAgentStore((s) => s.simulateInteraction)
   const agents = useAgentStore((s) => s.agents)
@@ -95,6 +114,7 @@ export function Scene() {
         
         <Office />
         <Agents />
+        <AgentStatusSync />
         <DemoSimulation />
         
         <OrbitControls

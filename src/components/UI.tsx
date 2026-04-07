@@ -228,6 +228,9 @@ export function AgentDetail() {
 }
 
 export function TitleBar() {
+  const isConnected = useAgentStore((s) => s.isConnected)
+  const lastSyncTime = useAgentStore((s) => s.lastSyncTime)
+
   return (
     <div
       style={{
@@ -252,6 +255,37 @@ export function TitleBar() {
     >
       <span style={{ fontSize: 24 }}>🎮</span>
       OpenClaw 3D Agent 可视化系统
+      <div
+        style={{
+          marginLeft: 12,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          fontSize: 12,
+          fontWeight: 500,
+          padding: '4px 10px',
+          borderRadius: 20,
+          background: isConnected ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)',
+          color: isConnected ? '#4ade80' : '#f87171',
+          border: `1px solid ${isConnected ? 'rgba(34, 197, 94, 0.4)' : 'rgba(239, 68, 68, 0.4)'}`,
+        }}
+      >
+        <div
+          style={{
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            background: isConnected ? '#4ade80' : '#f87171',
+            boxShadow: isConnected ? '0 0 8px #4ade80' : '0 0 8px #f87171',
+          }}
+        />
+        {isConnected ? '已连接' : '未连接'}
+        {lastSyncTime && (
+          <span style={{ opacity: 0.7, marginLeft: 4 }}>
+            {lastSyncTime.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+          </span>
+        )}
+      </div>
     </div>
   )
 }
